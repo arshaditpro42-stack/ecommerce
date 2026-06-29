@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="all-title-box">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2>Order Summary</h2>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Cart</a></li>
+                    <li class="breadcrumb-item active">Summary</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End All Title Box -->
+
+<!-- Start About Page  -->
+
+    <div class="container mt-5 w-50 p-5 border border-2 ">
+        {% for i in orders %}
+        <div class="container mt-5  p-5 border border-4 border-success">
+           <!-- {{orders}} -->
+            <h4>Order No:<b>{{i.order_id}}</b></h4>
+            <p>Order Total:{{i.amount}}</p>
+            <p>Orderedon:{{i.ordered_date}}</p>
+            <p>Order Status:{{i.delivery_status}}</p>
+
+            {% for j in i.items.all %}
+
+            <div class="card mb-3" style="max-width: 540px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="{{j.product.image.url}}" height="150px" class="img-fluid rounded-start" alt="...">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">Product Name:<b>{{j.product.name}}</b></h5>
+                      <p class="card-text">Price:{{j.product.price}}</p>
+                      <p class="card-text"><small class="text-muted">Quantity:{{j.quantity}}</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+
+        
+        {% endfor %}
+        </div>
+        {% endfor %}
+{% endblock %}

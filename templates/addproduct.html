@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="all-title-box">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2>Add product</h2>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Add Product</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End All Title Box -->
+
+<!-- Start About Page  -->
+
+    <div class="container mt-5 mb-5">
+      
+        <div class="container-fluid w-75">
+            <form method="post">
+                <h2 class="mt-2" style="text-align: center;">Add Product</h2>
+                {% csrf_token %}
+                {{ form|crispy }}
+            
+            
+                <button type="submit" class="btn btn-primary mt-4 mb-5">Submit</button>
+            
+            
+            
+            </form>
+            </div></div>
+            
+
+       
+{% endblock %}

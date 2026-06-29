@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %} 
+
+
+<div class="all-title-box">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2>Payment</h2>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Cart</a></li>
+                    <li class="breadcrumb-item active">Payment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End All Title Box -->
+
+<!-- Start Cart  -->
+<div class="container w-50 border mt-5 p-5 text-center">
+    {% if payment %}
+<form action="{% url 'cart:success' %}" method="POST">
+    <script
+       src="https://checkout.razorpay.com/v1/checkout.js"
+        data-key="rzp_test_T71ag6wr42SI6w"
+        data-amount={{payment.amount}}
+        data-currency="INR"
+        data-order_id={{payment.id}}
+        data-buttontext="Pay with Razorpay"
+        data-name="Acme Corp"
+        data-description="A Wild Sheep Chase is the third novel by Japanese author Haruki Murakami"
+        data-image="https://example.com/your_logo.jpg"
+        data-prefill.name={{user.username}}
+        data-prefill.email="gaurav.kumar@example.com"
+        data-theme.color="#F37254"
+    ></script>
+    <input type="hidden" custom="Hidden Element" name="hidden"/>
+    </form>
+    {% else %}
+    <h2>your order placed Successfully</h2>
+    <a href="{% url 'categories' %}">Go To Home</a>
+</div>
+    {% endif %}
+{% endblock %}
